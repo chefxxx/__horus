@@ -35,7 +35,7 @@ public class FileCabinet implements Cabinet {
     @Override
     public Optional<Folder> findFolderByName(String name) {
         return folders.stream().flatMap(this::flatten)
-                .filter(f -> f.getName().equals(name))
+                .filter(folder -> folder.getName().equals(name))
                 .findAny();
     }
 
